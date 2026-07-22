@@ -1,0 +1,342 @@
+/* ==========================================================================
+   OmniTools - Number System Converter Styles
+   ========================================================================== */
+
+/* Main Layout Grid for Converter */
+.converter-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+@media (max-width: 1024px) {
+  .converter-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Base Selector Swap Header */
+.base-swap-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.swap-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-color);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-bounce);
+  margin-top: 14px;
+  flex-shrink: 0;
+}
+
+.swap-btn:hover {
+  transform: rotate(180deg) scale(1.1);
+  background: var(--primary);
+  color: var(--bg-dark);
+  box-shadow: var(--shadow-glow);
+}
+
+/* Quick Summary Results Display */
+.result-display-card {
+  background: linear-gradient(135deg, rgba(15, 20, 34, 0.9), rgba(23, 30, 50, 0.9));
+  border: 1px solid var(--border-color-glow);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-glow);
+}
+
+.result-display-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(180deg, var(--primary), var(--secondary));
+}
+
+.result-main-value {
+  font-family: var(--font-code);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--primary);
+  word-break: break-all;
+  margin: 10px 0;
+  letter-spacing: 1px;
+}
+
+.result-sub-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.info-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-family: var(--font-code);
+}
+
+.info-tag strong {
+  color: var(--text-main);
+}
+
+/* Multi-Method Step Detail Container */
+.steps-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.step-card {
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  position: relative;
+  transition: all var(--transition-fast);
+}
+
+.step-card:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.step-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.step-number {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  background: var(--primary-glow);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.step-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+/* Division / Remainder Table Styling */
+.division-table-wrapper {
+  overflow-x: auto;
+  margin: 14px 0;
+}
+
+.division-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-code);
+  font-size: 0.95rem;
+}
+
+.division-table th {
+  background: var(--bg-surface-3);
+  color: var(--primary);
+  padding: 10px 14px;
+  text-align: left;
+  font-weight: 600;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.division-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-main);
+}
+
+.division-table tr:hover td {
+  background: rgba(0, 242, 254, 0.04);
+}
+
+.remainder-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(121, 40, 202, 0.25);
+  color: var(--secondary-hover);
+  border: 1px solid rgba(121, 40, 202, 0.4);
+  font-weight: 700;
+}
+
+.read-direction-notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: rgba(0, 230, 118, 0.1);
+  border: 1px solid rgba(0, 230, 118, 0.3);
+  border-radius: var(--radius-md);
+  color: var(--accent-emerald);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-top: 14px;
+}
+
+/* Bit Grouping (8421 & 421) Graphics */
+.bit-grouping-visualizer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.bit-group-box {
+  background: var(--bg-surface-3);
+  border: 1.5px solid var(--border-color-glow);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-fast);
+}
+
+.bit-group-box:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-glow);
+  border-color: var(--primary);
+}
+
+.bit-group-header {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.bit-bits-container {
+  display: flex;
+  gap: 6px;
+}
+
+.bit-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.bit-value {
+  width: 32px;
+  height: 36px;
+  background: var(--bg-surface-1);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-code);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.bit-weight {
+  font-size: 0.7rem;
+  font-family: var(--font-code);
+  color: var(--accent-amber);
+  font-weight: 600;
+}
+
+.bit-group-result {
+  margin-top: 6px;
+  padding: 4px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--secondary-glow);
+  color: #fff;
+  font-family: var(--font-code);
+  font-weight: 700;
+  font-size: 1.1rem;
+  border: 1px solid var(--secondary);
+}
+
+/* Math Expression Step Box */
+.math-step-box {
+  background: var(--bg-surface-1);
+  border-left: 3px solid var(--primary);
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  font-family: var(--font-code);
+  font-size: 0.95rem;
+  color: var(--text-main);
+  line-height: 1.8;
+  margin: 10px 0;
+  overflow-x: auto;
+}
+
+.math-highlight {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.math-sub {
+  color: var(--accent-amber);
+}
+
+.math-operator {
+  color: var(--secondary-hover);
+  margin: 0 4px;
+}
+
+/* Method Badge Header */
+.method-info-banner {
+  background: linear-gradient(90deg, rgba(0, 242, 254, 0.08), rgba(121, 40, 202, 0.08));
+  border: 1px solid var(--border-color-glow);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.method-info-icon {
+  font-size: 1.5rem;
+  color: var(--primary);
+}
+
+.method-info-text h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.method-info-text p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
