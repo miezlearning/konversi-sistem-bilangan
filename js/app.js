@@ -5,8 +5,10 @@
 
 import { ToolRegistry } from './core/registry.js';
 import { renderNumberConverterUI } from './tools/number-converter/ui.js';
+import { renderAsciiConverterUI } from './tools/ascii-converter/ascii.js';
+import { renderReferenceTablesUI } from './tools/reference-tables/reference.js';
 
-// Register standard tools into ToolRegistry
+// 1. Tool: Number System Base Converter
 ToolRegistry.registerTool({
   id: 'number-base-converter',
   name: 'Konversi Sistem Bilangan Multi-Metode',
@@ -15,7 +17,25 @@ ToolRegistry.registerTool({
   render: (container) => renderNumberConverterUI(container)
 });
 
-// Register placeholder tools for scalability demonstration
+// 2. Tool: Text & ASCII Code Converter
+ToolRegistry.registerTool({
+  id: 'ascii-converter',
+  name: 'Konverter Teks & Kode ASCII',
+  description: 'Konversi Teks ke/dari Kode ASCII Desimal, Heksadesimal, Biner, dan Oktal beserta rincian tabel per-karakter.',
+  category: 'Teks & ASCII',
+  render: (container) => renderAsciiConverterUI(container)
+});
+
+// 3. Tool: Interactive Reference Tables (Tabel Padanan & ASCII)
+ToolRegistry.registerTool({
+  id: 'reference-tables',
+  name: 'Tabel Padanan Sistem Bilangan & ASCII',
+  description: 'Panduan tabel referensi cepat untuk padanan Biner-Oktal (421), Biner-Heksadesimal (8421), serta Tabel ASCII Lengkap (0–127).',
+  category: 'Referensi & Panduan',
+  render: (container) => renderReferenceTablesUI(container)
+});
+
+// 4. Placeholder Tool: Logic Gates
 ToolRegistry.registerTool({
   id: 'logic-gate-simulator',
   name: 'Kalkulator & Tabel Kebenaran Gerbang Logika',
@@ -28,27 +48,6 @@ ToolRegistry.registerTool({
         <h2>Kalkulator Logika & Gerbang Digital</h2>
         <p style="color: var(--text-muted); max-width: 500px; margin: 10px auto 20px;">
           Modul ini dirancang dalam arsitektur scalable OmniTools. Anda dapat menambahkan modul gerbang logika & Boolean algebra di sini dengan mudah.
-        </p>
-        <button class="btn btn-primary" onclick="window.OmniApp.switchTool('number-base-converter')">
-          <i class="fas fa-arrow-left"></i> Kembali ke Konverter Sistem Bilangan
-        </button>
-      </div>
-    `;
-  }
-});
-
-ToolRegistry.registerTool({
-  id: 'crypto-encoder',
-  name: 'Kriptografi & Pengodean Teks',
-  description: 'Encode/Decode ASCII, Base64, Hexadecimal, Binary, Hash MD5/SHA256.',
-  category: 'Kriptografi',
-  render: (container) => {
-    container.innerHTML = `
-      <div class="card animate-fade-in" style="text-align: center; padding: 40px;">
-        <i class="fas fa-key" style="font-size: 3rem; color: var(--secondary-hover); margin-bottom: 16px;"></i>
-        <h2>Modul Kriptografi & Pengodean</h2>
-        <p style="color: var(--text-muted); max-width: 500px; margin: 10px auto 20px;">
-          Modul pengodean teks dan enkripsi dasar. Siap diekspansi kapan saja.
         </p>
         <button class="btn btn-primary" onclick="window.OmniApp.switchTool('number-base-converter')">
           <i class="fas fa-arrow-left"></i> Kembali ke Konverter Sistem Bilangan
